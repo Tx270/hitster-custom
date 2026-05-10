@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Callback</title>
+</head>
+<body>
+<script type="module">
+import { initAuth } from "/js/auth.js";
+
+(async () => {
+    await initAuth();
+    window.location.href = "/";
+})();
+</script>
+</body>
+</html>

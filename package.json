@@ -15,9 +15,13 @@
   "author": "Tx270",
   "main": "index.js",
   "scripts": {
+    "dev": "node .",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "fontkit": "^2.0.4",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4"
   }
 }

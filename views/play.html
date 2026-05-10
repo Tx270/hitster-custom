@@ -5,17 +5,27 @@
         <title>Hitster</title>
         <script src="https://unpkg.com/html5-qrcode"></script>
         <script src="/js/play.js" type="module"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <style>
-          html, body {
+    html, body {
     margin: 0;
     padding: 0;
     height: 100%;
+    width: 100%;
     background: black;
+    overflow: hidden;
 }
 
 #reader {
+    position: fixed;
+    inset: 0;
     width: 100vw;
     height: 100vh;
+}
+#reader video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
 }
         </style>
     </head>
