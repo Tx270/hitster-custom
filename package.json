@@ -1,0 +1,23 @@
+{
+  "name": "hitster-custom",
+  "version": "1.0.0",
+  "description": "Version of Hitster game with custom songs from Spotify playlist",
+  "homepage": "https://github.com/Tx270/hitster-custom#readme",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Tx270/hitster-custom/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tx270/hitster-custom.git"
+  },
+  "license": "ISC",
+  "author": "Tx270",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
