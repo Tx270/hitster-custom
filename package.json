@@ -16,9 +16,11 @@
   "main": "index.js",
   "scripts": {
     "dev": "node .",
+    "start": "node .",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "fontkit": "^2.0.4",
     "pdf-lib": "^1.17.1",

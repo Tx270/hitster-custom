@@ -1,18 +1,15 @@
-const clientId = "aab5dd68307848fb83bf392d5937e0d6";
-const redirectUri = "http://127.0.0.1:5173/callback";
-
 let accessToken = localStorage.getItem("access_token");
 
 const params = new URLSearchParams(window.location.search);
 const code = params.get("code");
 
-export async function initAuth() {
+export async function initAuth(redirectUri, clientId) {
     if (!code) {
-        redirectToAuthCodeFlow(clientId);
+        redirectToAuthCodeFlow(clientId, redirectUri);
         return;
     }
 
-    accessToken = await getAccessToken(clientId, code);
+    accessToken = await getAccessToken(clientId, redirectUri, code);
 
     localStorage.setItem("access_token", accessToken);
 
@@ -25,7 +22,7 @@ export function getAccessTokenSafe() {
 
 /* ================= AUTH ================= */
 
-export async function redirectToAuthCodeFlow(clientId) {
+export async function redirectToAuthCodeFlow(clientId, redirectUri) {
     const verifier = generateCodeVerifier(128);
     const challenge = await generateCodeChallenge(verifier);
 
@@ -45,7 +42,7 @@ export async function redirectToAuthCodeFlow(clientId) {
     document.location = `https://accounts.spotify.com/authorize?${params.toString()}`;
 }
 
-export async function getAccessToken(clientId, code) {
+export async function getAccessToken(clientId, redirectUri, code) {
     const verifier = localStorage.getItem("verifier");
 
     const params = new URLSearchParams();
