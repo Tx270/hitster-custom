@@ -3,10 +3,15 @@
     <head>
         <meta charset="utf-8">
         <title>Hitster</title>
+        <link rel="stylesheet" href="/assets/styles.css">
     </head>
     <body>
-      <a href="./play">Play</a>
-      <a href="./generate">Generate PDF from playlist</a>
-      <a href="./callback">Login to Spotify</a>
+    <div class="scene" id="scene">
+  <div class="form-box">
+      <button class="form-submit" onclick="window.location.href = '/scan';">Play</button>
+      <button class="form-submit" onclick="window.location.href = '/generate';">Generate PDF</button>
+      <button class="form-submit" onclick="window.location.href = '/callback';">Login to Spotify</button>
+    </div>
+  </div>
     </body>
 </html>

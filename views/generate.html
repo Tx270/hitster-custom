@@ -4,11 +4,19 @@
         <meta charset="utf-8">
         <title>Hitster</title>
         <script src="/js/generate.js" type="module"></script>
+        <link rel="stylesheet" href="/assets/styles.css">
     </head>
     <body>
-      <label for="playlist">Link to playlist:</label>
-      <input type="text" id="playlist" name="playlist"><br><br>
-       <input type="button" value="Submit" id="submit">
+    <div class="scene">
+  <a class="home-btn" href="#" onclick="window.location.href = '/';" aria-label="Home">
+    <i class="ti ti-home" aria-hidden="true"></i>
+  </a>
+
+  <div class="form-box">
+    <label class="form-label" for="playlist-name">Link to playlist</label>
+    <input class="form-input" id="playlist-name" type="text" placeholder="https://open.spotify.com/playlist..." autocomplete="off"/>
+    <button class="form-submit" id="form-submit">Submit ↗</button>
+  </div>
     </body>
 </html>
 

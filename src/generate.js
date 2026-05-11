@@ -101,10 +101,12 @@ export default async function generatePdf(songs) {
             const card = getCard(i);
 
             let fontSize = 13;
-            let textWidth = fontBold.widthOfTextAtSize(
-                song.artists[0].name,
-                fontSize
-            );
+            let textWidth = fontItalic.widthOfTextAtSize(song.artists[0].name, fontSize);
+
+            while (textWidth > card.width - 30) {
+                fontSize -= 1;
+                textWidth = fontItalic.widthOfTextAtSize(song.artists[0].name, fontSize);
+            }
 
             textPage.drawText(song.artists[0].name, {
                 x: card.x + card.width / 2 - textWidth / 2,

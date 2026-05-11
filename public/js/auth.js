@@ -7,10 +7,6 @@ const params = new URLSearchParams(window.location.search);
 const code = params.get("code");
 
 export async function initAuth() {
-    if (accessToken) {
-        return;
-    }
-
     if (!code) {
         redirectToAuthCodeFlow(clientId);
         return;
@@ -41,7 +37,7 @@ export async function redirectToAuthCodeFlow(clientId) {
     params.append("redirect_uri", redirectUri);
     params.append(
       "scope",
-      "user-read-private user-read-email user-modify-playback-state playlist-read-private playlist-read-collaborative"
+      "user-read-private user-read-email user-modify-playback-state playlist-read-private playlist-read-collaborative user-read-playback-state"
     );
     params.append("code_challenge_method", "S256");
     params.append("code_challenge", challenge);

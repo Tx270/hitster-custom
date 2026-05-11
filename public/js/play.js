@@ -1,29 +1,48 @@
-import { playTrack } from "./api.js";
+import { pausePlayback, resumePlayback } from "./api.js";
 
-const html5QrCode = new Html5Qrcode("reader");
+const scene = document.getElementById("scene");
+const btn = document.getElementById("btn");
 
-Html5Qrcode.getCameras().then((devices) => {
-    const cameraId = devices[0].id;
+let loading = false;
 
-  html5QrCode.start(
-    { facingMode: "environment" },
-    {
-        fps: 10,
-        qrbox: undefined,
-        aspectRatio: 1.0
-    },
-    async (decodedText) => {
-        console.log("QR:", decodedText);
+scene.classList.toggle('playing')
+btn.addEventListener("click", playback);
 
-        if (decodedText.startsWith("https://open.spotify.com/track/")) {
-            try {
-                await playTrack(decodedText);
-            } catch (error) {
-                alert(error);
-            }
-            await html5QrCode.stop();
-            await html5QrCode.clear();
-        }
+async function playback() {
+    if (loading) {
+        return;
     }
-);
+
+    loading = true;
+
+    const playing = scene.classList.toggle("playing");
+
+    btn.setAttribute("aria-label", playing ? "Pause" : "Play");
+
+    try {
+        if (playing) {
+            await resumePlayback();
+        } else {
+            await pausePlayback();
+        }
+    } catch (err) {
+        alert(err);
+
+        scene.classList.toggle("playing");
+
+        btn.setAttribute(
+            "aria-label",
+            playing ? "Play" : "Pause"
+        );
+    } finally {
+        loading = false;
+    }
+}
+
+window.addEventListener("pagehide", async () => {
+    try {
+        await pausePlayback();
+    } catch (err) {
+        console.error(err);
+    }
 });

@@ -15,6 +15,10 @@ app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "views", "index.html"));
 });
 
+app.get("/scan", (req, res) => {
+    res.sendFile(path.join(__dirname, "views", "scan.html"));
+});
+
 app.get("/play", (req, res) => {
     res.sendFile(path.join(__dirname, "views", "play.html"));
 });

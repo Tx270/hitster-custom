@@ -1,35 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Hitster</title>
-        <script src="https://unpkg.com/html5-qrcode"></script>
-        <script src="/js/play.js" type="module"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-        <style>
-    html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    width: 100%;
-    background: black;
-    overflow: hidden;
-}
-
-#reader {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-}
-#reader video {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-}
-        </style>
-    </head>
-    <body>
-<div id="reader"></div>
-    </body>
+  <head>
+    <meta charset="utf-8">
+    <title>Hitster</title>
+    <script src="/js/play.js" type="module"></script>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Odtwarzacz</h2>
+    <div class="scene" id="scene">
+      <a class="home-btn" href="#" onclick="window.location.href = '/';" aria-label="Home">
+        <i class="ti ti-home" aria-hidden="true"></i>
+      </a>
+      <button class="play-btn" id="btn" aria-label="Pause">
+        <div class="icon-wrap">
+          <div class="icon-play">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <polygon points="7,4 22,13 7,22" fill="#7a9e8e" />
+            </svg>
+          </div>
+          <div class="icon-pause">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="6" y="5" width="5" height="16" rx="2" fill="#7a9e8e" />
+              <rect x="15" y="5" width="5" height="16" rx="2" fill="#7a9e8e" />
+            </svg>
+          </div>
+        </div>
+      </button>
+    </div>
+  </body>
 </html>

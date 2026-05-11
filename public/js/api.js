@@ -81,6 +81,44 @@ export async function getPlaylistTracks(playlistUrl) {
     return tracks;
 }
 
+export async function pausePlayback() {
+    const accessToken = ensureToken();
+
+    const res = await fetch(
+        "https://api.spotify.com/v1/me/player/pause",
+        {
+            method: "PUT",
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+            },
+        }
+    );
+
+    if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error?.message || "Pause failed");
+    }
+}
+
+export async function resumePlayback() {
+    const accessToken = ensureToken();
+
+    var res = await fetch(
+        "https://api.spotify.com/v1/me/player/play",
+        {
+            method: "PUT",
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+            },
+        }
+    );
+
+    if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error?.message || "Resume failed");
+    }
+}
+
 /* ================= HELPERS ================= */
 
 function ensureToken() {

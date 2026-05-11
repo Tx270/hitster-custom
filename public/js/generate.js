@@ -1,9 +1,9 @@
 import { getPlaylistTracks } from "./api.js";
 
-document.getElementById("submit").addEventListener("click", generate);
+document.getElementById("form-submit").addEventListener("click", generate);
 
 async function generate() {
-const playlist = document.getElementById("playlist").value;
+const playlist = document.getElementById("playlist-name").value;
 const tracks = await getPlaylistTracks(playlist)
 
 const res = await fetch("/generate", {
